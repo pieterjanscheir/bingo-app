@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { type Game, useJoinGame } from "@/data";
 import { MAX_NAME_LENGTH } from "@/lib/bingo/input";
 import { FormError } from "./form-error";
@@ -13,6 +13,7 @@ export function JoinForm({
   game: Game;
   onJoined: (playerId: string) => void;
 }) {
+  const hintId = useId();
   const joinGame = useJoinGame();
   const { error, pending, submit } = useSubmit();
   const [name, setName] = useState("");
@@ -39,11 +40,11 @@ export function JoinForm({
           value={name}
           maxLength={MAX_NAME_LENGTH}
           autoComplete="given-name"
-          aria-describedby="name-hint"
+          aria-describedby={hintId}
           onChange={(event) => setName(event.target.value)}
         />
       </label>
-      <p id="name-hint" className="-mt-2 text-sm text-muted">
+      <p id={hintId} className="-mt-2 text-sm text-muted">
         Al een kaart? Vul dezelfde naam in en je krijgt ze terug.
       </p>
       <FormError message={error} />

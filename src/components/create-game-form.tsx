@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useCreateGame } from "@/data";
 import { PROMPTS_PER_CARD } from "@/lib/bingo/card";
 import { MAX_TITLE_LENGTH, parsePrompts } from "@/lib/bingo/input";
@@ -10,6 +10,7 @@ import { FormError } from "./form-error";
 import { useSubmit } from "./use-submit";
 
 export function CreateGameForm() {
+  const formId = useId();
   const router = useRouter();
   const createGame = useCreateGame();
   const { error, pending, submit } = useSubmit();
@@ -43,7 +44,7 @@ export function CreateGameForm() {
       </label>
       <div className="grid gap-1">
         <div className="flex items-baseline justify-between gap-4">
-          <label htmlFor="prompts" className="font-bold">
+          <label htmlFor={`${formId}-prompts`} className="font-bold">
             Vakjes, één per regel
           </label>
           <span
@@ -53,14 +54,14 @@ export function CreateGameForm() {
           </span>
         </div>
         <textarea
-          id="prompts"
-          aria-describedby="prompts-hint"
+          id={`${formId}-prompts`}
+          aria-describedby={`${formId}-prompts-hint`}
           className="field leading-relaxed"
           rows={10}
           value={text}
           onChange={(event) => setText(event.target.value)}
         />
-        <p id="prompts-hint" className="text-sm text-muted">
+        <p id={`${formId}-prompts-hint`} className="text-sm text-muted">
           Vervang de voorbeelden door wat bij jullie altijd gebeurt. Met meer
           dan {PROMPTS_PER_CARD} vakjes verschillen de kaarten meer.
         </p>

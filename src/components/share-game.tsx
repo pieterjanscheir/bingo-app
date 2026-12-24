@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { IS_SHARED } from "@/data";
 
 export function ShareGame({ code }: { code: string }) {
+  const titleId = useId();
   const [message, setMessage] = useState("");
 
   async function copyLink() {
@@ -18,8 +19,8 @@ export function ShareGame({ code }: { code: string }) {
   }
 
   return (
-    <section aria-labelledby="share-title">
-      <h2 id="share-title" className="mb-2 font-display text-lg">
+    <section aria-labelledby={titleId}>
+      <h2 id={titleId} className="mb-2 font-display text-lg">
         Spelcode
       </h2>
       <p className="text-2xl font-extrabold tracking-widest">{code}</p>
@@ -38,8 +39,8 @@ export function ShareGame({ code }: { code: string }) {
         </>
       ) : (
         <p className="mt-1 text-sm text-muted">
-          Dit spel staat voorlopig alleen op dit toestel. Geef het door en kies
-          &ldquo;Wissel van speler&rdquo; voor de volgende kaart.
+          Dit spel staat voorlopig alleen op dit toestel. Geef het door en tik op
+          een naam om die kaart te openen.
         </p>
       )}
     </section>

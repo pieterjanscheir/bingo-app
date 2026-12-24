@@ -1,6 +1,7 @@
 import { CreateGameForm } from "@/components/create-game-form";
 import { OpenGameForm } from "@/components/open-game-form";
 import { Paper } from "@/components/paper";
+import { RecentGames } from "@/components/recent-games";
 
 export default function HomePage() {
   return (
@@ -13,6 +14,7 @@ export default function HomePage() {
         andere kaart. Vijf op een rij? Roep bingo!
       </p>
       <OpenGameForm />
+      <RecentGames />
       <h2 className="mt-8 mb-3 border-t-2 border-ink/20 pt-6 font-display text-xl">
         Nieuw spel
       </h2>

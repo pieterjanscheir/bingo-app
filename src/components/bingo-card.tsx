@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { type Player, useToggleCell } from "@/data";
 import { completedLines, FREE_CELL } from "@/lib/bingo/card";
 import { FormError } from "./form-error";
@@ -16,16 +17,17 @@ export function BingoCard({
   title: string;
   player: Player;
 }) {
+  const titleId = useId();
   const toggleCell = useToggleCell();
   const { error, submit } = useSubmit();
   const lines = completedLines(player.marked);
   const winning = new Set(lines.flat());
 
   return (
-    <section aria-labelledby="card-title">
+    <section aria-labelledby={titleId}>
       <div className="mb-2 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
         <h1
-          id="card-title"
+          id={titleId}
           className="min-w-0 font-display text-2xl break-words sm:text-3xl"
         >
           {title}

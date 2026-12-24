@@ -9,6 +9,7 @@ import { BingoCard } from "./bingo-card";
 import { JoinForm } from "./join-form";
 import { Paper } from "./paper";
 import { PlayerList } from "./player-list";
+import { RematchButton } from "./rematch-button";
 import { ShareGame } from "./share-game";
 
 export function GameLoading() {
@@ -52,6 +53,11 @@ function LoadedGame({ game }: { game: Game }) {
 
   const player = players.find((p) => p.id === playerId);
 
+  function openCard(id: string | null) {
+    setPlayerId(id);
+    window.scrollTo({ top: 0 });
+  }
+
   return (
     <Paper celebrate={Boolean(player?.bingoAt)}>
       {player ? (
@@ -59,22 +65,36 @@ function LoadedGame({ game }: { game: Game }) {
       ) : (
         <JoinForm game={game} onJoined={setPlayerId} />
       )}
-      <div className="mt-8 grid gap-8 border-t-2 border-ink/20 pt-6 sm:grid-cols-2">
-        <PlayerList players={players} currentId={player?.id} />
+      <div className="mt-8 grid gap-8 print:hidden border-t-2 border-ink/20 pt-6 sm:grid-cols-2">
+        <PlayerList
+          players={players}
+          currentId={player?.id}
+          onSelect={IS_SHARED ? undefined : openCard}
+        />
         <ShareGame code={game.code} />
       </div>
-      <div className="mt-8 flex flex-wrap gap-3">
+      <div className="mt-8 flex flex-wrap gap-3 print:hidden">
         {player && (
           <button
             type="button"
             className="btn-secondary"
-            onClick={() => setPlayerId(null)}
+            onClick={() => openCard(null)}
           >
-            Wissel van speler
+            {IS_SHARED ? "Wissel van speler" : "Speler toevoegen"}
           </button>
         )}
+        {player && (
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => window.print()}
+          >
+            Print kaart
+          </button>
+        )}
+        <RematchButton game={game} />
         <Link href="/" className="btn-secondary">
-          Nieuw spel
+          Naar het begin
         </Link>
       </div>
     </Paper>

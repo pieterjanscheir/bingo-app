@@ -19,6 +19,7 @@ npm run dev
 | `npm run typecheck` | Route types and TypeScript |
 | `npm run lint`      | ESLint                     |
 | `npm run build`     | Production build           |
+| `npm run test:e2e`  | Browser tests, build first |
 
 ## Structure
 
@@ -28,7 +29,7 @@ npm run dev
 - `src/data/session.ts`: remembers which player is using this browser.
 - `src/components/`, `src/app/`: the UI.
 
-Until Convex is connected, a game exists only in the browser where it was created. Other players can take turns on that device with "Wissel van speler".
+Until Convex is connected, a game exists only in the browser where it was created. Other players can take turns on that device: "Speler toevoegen" deals a new card, tapping a name opens that card.
 
 ## Convex
 
@@ -63,6 +64,7 @@ The hooks in `src/data/index.ts` already behave like Convex's: `undefined` is lo
 4. Wrap the app in a `ConvexProvider` in `src/app/layout.tsx` (it needs a small client component).
 5. Replace the hook bodies in `src/data/index.ts` with `useQuery` and `useMutation`, and set `IS_SHARED` to `true`. This shows the "Kopieer link" button and hides the single-device notes.
 6. Throw `ConvexError` for player mistakes and handle it next to `GameError` in `src/components/use-submit.ts`. Regular errors lose their message in production.
-7. Delete `local-store.ts` and its test.
+7. Decide what `useRecentGames` lists: for example, keep the codes this browser opened in `localStorage`.
+8. Delete `local-store.ts` and its test.
 
 There is no login: anyone with the code can join, and entering an existing name opens that player's card. If that is too open for you, have `joinGame` return a secret token and require it in `toggleCell`.

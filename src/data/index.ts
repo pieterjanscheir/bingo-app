@@ -30,6 +30,15 @@ export function useGame(code: string): Game | null | undefined {
   return state.games.find((game) => game.code === code) ?? null;
 }
 
+/**
+ * Games created in this browser, newest first. Once games are shared, keep
+ * this list client-side (codes only) or tie it to an account.
+ */
+export function useRecentGames(limit = 5): Game[] | undefined {
+  const state = useLocalState();
+  return useMemo(() => state?.games.slice(-limit).reverse(), [state, limit]);
+}
+
 export function usePlayers(code: string): Player[] | undefined {
   const state = useLocalState();
   return useMemo(
