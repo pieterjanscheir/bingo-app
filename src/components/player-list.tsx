@@ -23,7 +23,10 @@ export function PlayerList({
       ) : (
         <ol className="grid gap-2">
           {[...players].sort(byRank).map((player) => (
-            <li key={player.id} className="flex items-center justify-between gap-4">
+            <li
+              key={player.id}
+              className="flex items-center justify-between gap-4"
+            >
               {onSelect && player.id !== currentId ? (
                 <button
                   type="button"

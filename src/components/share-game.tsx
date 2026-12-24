@@ -39,8 +39,8 @@ export function ShareGame({ code }: { code: string }) {
         </>
       ) : (
         <p className="mt-1 text-sm text-muted">
-          Dit spel staat voorlopig alleen op dit toestel. Geef het door en tik op
-          een naam om die kaart te openen.
+          Dit spel staat voorlopig alleen op dit toestel. Geef het door en tik
+          op een naam om die kaart te openen.
         </p>
       )}
     </section>

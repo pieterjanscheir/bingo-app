@@ -1,6 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SAMPLE_PROMPTS } from "@/lib/bingo/sample";
-import { createGame, getSnapshot, joinGame, toggleCell } from "./local-store";
+import {
+  createGame,
+  getSnapshot,
+  joinGame,
+  removePlayer,
+  toggleCell,
+} from "./local-store";
 
 beforeEach(() => {
   const data = new Map<string, string>();
@@ -26,6 +32,17 @@ describe("local store", () => {
     const first = await joinGame({ code, name: "An" });
     expect(await joinGame({ code, name: " an " })).toEqual(first);
     expect(getSnapshot().players).toHaveLength(1);
+  });
+
+  it("never reuses a card number that is still in play", async () => {
+    const { code } = await newGame();
+    const { playerId } = await joinGame({ code, name: "An" });
+    await joinGame({ code, name: "Bo" });
+    await removePlayer({ playerId });
+    await joinGame({ code, name: "Cas" });
+    const { players } = getSnapshot();
+    expect(players.map((p) => p.name)).toEqual(["Bo", "Cas"]);
+    expect(new Set(players.map((p) => p.id)).size).toBe(2);
   });
 
   it("rejects an unknown game", async () => {

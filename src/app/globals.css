@@ -50,6 +50,7 @@ body {
   .field {
     @apply w-full rounded-md border-2 border-ink/60 bg-white px-3 py-2.5 text-base text-ink placeholder:text-muted/80;
   }
+  .btn,
   .btn-primary,
   .btn-secondary {
     @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md px-5 py-2 font-extrabold transition-colors disabled:cursor-default disabled:opacity-60;
@@ -96,7 +97,7 @@ body {
   }
 }
 
-/* Print only the card, on plain white paper, in colour. */
+/* Print only the cards, one per page, on plain white paper, in colour. */
 @media print {
   @page {
     margin: 12mm;

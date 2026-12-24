@@ -24,7 +24,9 @@ test("a second tab does not swap the card in the first", async ({
 
   // The other tab's mark has arrived, and this is still Anna's card.
   await expect(page.getByText("1 aangekruist")).toBeVisible();
-  await expect(page.getByText("Kaart 1")).toBeVisible();
+  await expect(
+    page.getByText("Kaart 1").filter({ visible: true }),
+  ).toBeVisible();
 });
 
 test("a double tap on a slow connection creates one game", async ({ page }) => {

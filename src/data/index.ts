@@ -49,4 +49,5 @@ export function usePlayers(code: string): Player[] | undefined {
 
 export const useCreateGame = () => store.createGame;
 export const useJoinGame = () => store.joinGame;
+export const useRemovePlayer = () => store.removePlayer;
 export const useToggleCell = () => store.toggleCell;

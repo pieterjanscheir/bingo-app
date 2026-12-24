@@ -92,18 +92,26 @@ export async function joinGame(input: {
   const existing = players.find((p) => p.name.toLocaleLowerCase("nl") === key);
   if (existing) return { playerId: existing.id };
 
+  // Not players.length: numbers must stay unique after someone is removed.
+  const cardNumber = Math.max(0, ...players.map((p) => p.cardNumber)) + 1;
   const player: Player = {
     // Not crypto.randomUUID: that is missing on http:// LAN addresses.
-    id: `${code}-${players.length + 1}`,
+    id: `${code}-${cardNumber}`,
     gameCode: code,
     name,
-    cardNumber: players.length + 1,
+    cardNumber,
     card: dealCard(game.prompts),
     marked: [],
     bingoAt: null,
   };
   commit({ ...state, players: [...state.players, player] });
   return { playerId: player.id };
+}
+
+export async function removePlayer(input: { playerId: string }): Promise<void> {
+  const state = getSnapshot();
+  const players = state.players.filter((p) => p.id !== input.playerId);
+  commit({ ...state, players });
 }
 
 export async function toggleCell(input: {

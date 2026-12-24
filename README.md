@@ -60,7 +60,7 @@ The hooks in `src/data/index.ts` already behave like Convex's: `undefined` is lo
    });
    ```
 
-3. Port the three operations in `local-store.ts` (`createGame`, `joinGame`, `toggleCell`) to mutations, and add queries for a game and its players by code. Import the rules from `src/lib/bingo` so validation and dealing run on the server. Return the shapes in `src/data/types.ts`.
+3. Port the four operations in `local-store.ts` (`createGame`, `joinGame`, `toggleCell`, `removePlayer`) to mutations, and add queries for a game and its players by code. Import the rules from `src/lib/bingo` so validation and dealing run on the server. Return the shapes in `src/data/types.ts`.
 4. Wrap the app in a `ConvexProvider` in `src/app/layout.tsx` (it needs a small client component).
 5. Replace the hook bodies in `src/data/index.ts` with `useQuery` and `useMutation`, and set `IS_SHARED` to `true`. This shows the "Kopieer link" button and hides the single-device notes.
 6. Throw `ConvexError` for player mistakes and handle it next to `GameError` in `src/components/use-submit.ts`. Regular errors lose their message in production.

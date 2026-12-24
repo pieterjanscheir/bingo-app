@@ -1,11 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useId } from "react";
 import { useCreateGame } from "@/data";
 import { PROMPTS_PER_CARD } from "@/lib/bingo/card";
 import { MAX_TITLE_LENGTH, parsePrompts } from "@/lib/bingo/input";
 import { SAMPLE_PROMPTS, SAMPLE_TITLE } from "@/lib/bingo/sample";
+import { useDraft } from "@/data/draft";
 import { FormError } from "./form-error";
 import { useSubmit } from "./use-submit";
 
@@ -14,8 +15,8 @@ export function CreateGameForm() {
   const router = useRouter();
   const createGame = useCreateGame();
   const { error, pending, submit } = useSubmit();
-  const [title, setTitle] = useState(SAMPLE_TITLE);
-  const [text, setText] = useState(SAMPLE_PROMPTS.join("\n"));
+  const [title, setTitle] = useDraft("title", SAMPLE_TITLE);
+  const [text, setText] = useDraft("prompts", SAMPLE_PROMPTS.join("\n"));
   const count = parsePrompts(text).length;
 
   return (

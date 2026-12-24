@@ -58,9 +58,13 @@ test("several players share one device", async ({ page }) => {
   await squares(page).nth(0).click();
   await page.getByRole("button", { name: "Speler toevoegen" }).click();
   await join(page, "Bram");
-  await expect(page.getByText("Kaart 2")).toBeVisible();
+  await expect(
+    page.getByText("Kaart 2").filter({ visible: true }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Open de kaart van Anna" }).click();
-  await expect(page.getByText("Kaart 1")).toBeVisible();
+  await expect(
+    page.getByText("Kaart 1").filter({ visible: true }),
+  ).toBeVisible();
   await expect(squares(page).nth(0)).toHaveAttribute("aria-pressed", "true");
 });
 
@@ -95,11 +99,39 @@ test("has no detectable accessibility problems", async ({ page }) => {
   await expectAccessible(page);
 });
 
-test("prints only the card", async ({ page }) => {
+test("prints every card on its own page", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "PDF output needs Chromium");
   await createGame(page);
   await join(page, "Anna");
+  await page.getByRole("button", { name: "Speler toevoegen" }).click();
+  await join(page, "Bram");
   await page.emulateMedia({ media: "print" });
-  await expect(squares(page)).toHaveCount(24);
+  await expect(
+    page.getByText(/^Kaart \d$/).filter({ visible: true }),
+  ).toHaveCount(2);
+  const pdf = (await page.pdf({ format: "A4" })).toString("latin1");
+  expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(2);
   await expect(page.getByRole("heading", { name: "Spelers" })).toBeHidden();
-  await expect(page.getByRole("button", { name: "Print kaart" })).toBeHidden();
+  await expect(page.getByRole("button", { name: /^Print/ })).toBeHidden();
+});
+
+test("removes a mistyped player after confirming", async ({ page }) => {
+  await createGame(page);
+  await join(page, "Anan");
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByRole("button", { name: "Verwijder deze kaart" }).click();
+  await expect(page.getByText("Nog niemand.")).toBeVisible();
+});
+
+test("keeps typed squares after a reload", async ({ page }) => {
+  await page.goto("/");
+  const input = page.getByLabel("Vakjes, één per regel");
+  await input.fill("Oma danst");
+  await page.reload();
+  await expect(input).toHaveValue("Oma danst");
+});
+
+test("shows a Dutch page for a wrong address", async ({ page }) => {
+  await page.goto("/bestaat-niet");
+  await expect(page.getByText("Deze pagina bestaat niet")).toBeVisible();
 });
