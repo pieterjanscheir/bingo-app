@@ -11,7 +11,7 @@ export function PrintCards({
   players: Player[];
 }) {
   return (
-    <div className="hidden print:block">
+    <div className="mx-auto hidden max-w-xl print:block">
       {players.map((player) => (
         <div key={player.id} className="break-after-page last:break-after-auto">
           <Baubles celebrate={false} />

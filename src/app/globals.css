@@ -107,5 +107,6 @@ body {
   }
   * {
     print-color-adjust: exact;
+    animation: none !important; /* Or crosses print half drawn. */
   }
 }

@@ -2,6 +2,8 @@ export type Game = {
   code: string;
   title: string;
   prompts: string[];
+  /** Only goes up, so a removed player's number and id are never reused. */
+  cardsDealt: number;
   createdAt: number;
 };
 

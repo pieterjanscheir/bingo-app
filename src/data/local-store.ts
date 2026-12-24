@@ -28,7 +28,22 @@ function parse(raw: string | null): State {
   try {
     const data = JSON.parse(raw) as Partial<State> | null;
     if (Array.isArray(data?.games) && Array.isArray(data?.players)) {
-      return { games: data.games, players: data.players };
+      const { games, players } = data;
+      return {
+        // Games saved before cardsDealt existed: continue after the last card.
+        games: games.map((game) => ({
+          ...game,
+          cardsDealt:
+            game.cardsDealt ??
+            Math.max(
+              0,
+              ...players
+                .filter((p) => p.gameCode === game.code)
+                .map((p) => p.cardNumber),
+            ),
+        })),
+        players,
+      };
     }
   } catch {
     // Corrupt storage: start clean instead of crashing the app.
@@ -71,7 +86,13 @@ export async function createGame(input: {
   const state = getSnapshot();
   let code = createCode();
   while (state.games.some((game) => game.code === code)) code = createCode();
-  const game: Game = { code, title, prompts, createdAt: Date.now() };
+  const game: Game = {
+    code,
+    title,
+    prompts,
+    cardsDealt: 0,
+    createdAt: Date.now(),
+  };
   commit({ ...state, games: [...state.games, game] });
   return { code };
 }
@@ -92,8 +113,7 @@ export async function joinGame(input: {
   const existing = players.find((p) => p.name.toLocaleLowerCase("nl") === key);
   if (existing) return { playerId: existing.id };
 
-  // Not players.length: numbers must stay unique after someone is removed.
-  const cardNumber = Math.max(0, ...players.map((p) => p.cardNumber)) + 1;
+  const cardNumber = game.cardsDealt + 1;
   const player: Player = {
     // Not crypto.randomUUID: that is missing on http:// LAN addresses.
     id: `${code}-${cardNumber}`,
@@ -104,7 +124,12 @@ export async function joinGame(input: {
     marked: [],
     bingoAt: null,
   };
-  commit({ ...state, players: [...state.players, player] });
+  commit({
+    games: state.games.map((g) =>
+      g.code === code ? { ...g, cardsDealt: cardNumber } : g,
+    ),
+    players: [...state.players, player],
+  });
   return { playerId: player.id };
 }
 

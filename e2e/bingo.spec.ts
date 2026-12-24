@@ -105,12 +105,18 @@ test("prints every card on its own page", async ({ page, browserName }) => {
   await join(page, "Anna");
   await page.getByRole("button", { name: "Speler toevoegen" }).click();
   await join(page, "Bram");
+  await markMiddleRow(page);
   await page.emulateMedia({ media: "print" });
+  const strokes = page.locator(".pen-stroke:visible");
+  await expect(strokes).toHaveCount(6); // Two free cells and four marks.
+  await expect(strokes.last()).toHaveCSS("animation-name", "none");
   await expect(
     page.getByText(/^Kaart \d$/).filter({ visible: true }),
   ).toHaveCount(2);
-  const pdf = (await page.pdf({ format: "A4" })).toString("latin1");
-  expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(2);
+  for (const format of ["A4", "Letter"]) {
+    const pdf = (await page.pdf({ format })).toString("latin1");
+    expect(pdf.match(/\/Type\s*\/Page\b/g), format).toHaveLength(2);
+  }
   await expect(page.getByRole("heading", { name: "Spelers" })).toBeHidden();
   await expect(page.getByRole("button", { name: /^Print/ })).toBeHidden();
 });

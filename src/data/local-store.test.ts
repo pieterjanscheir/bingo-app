@@ -34,15 +34,23 @@ describe("local store", () => {
     expect(getSnapshot().players).toHaveLength(1);
   });
 
-  it("never reuses a card number that is still in play", async () => {
+  it("never reuses the card number of a removed player", async () => {
     const { code } = await newGame();
-    const { playerId } = await joinGame({ code, name: "An" });
-    await joinGame({ code, name: "Bo" });
+    await joinGame({ code, name: "An" });
+    const { playerId } = await joinGame({ code, name: "Bo" });
     await removePlayer({ playerId });
-    await joinGame({ code, name: "Cas" });
-    const { players } = getSnapshot();
-    expect(players.map((p) => p.name)).toEqual(["Bo", "Cas"]);
-    expect(new Set(players.map((p) => p.id)).size).toBe(2);
+    const cas = await joinGame({ code, name: "Cas" });
+    expect(cas.playerId).not.toBe(playerId);
+    expect(getSnapshot().players.map((p) => p.cardNumber)).toEqual([1, 3]);
+  });
+
+  it("continues numbering in games saved without a counter", async () => {
+    const { code } = await newGame();
+    await joinGame({ code, name: "An" });
+    const saved = localStorage.getItem("bingo:v1") ?? "";
+    localStorage.setItem("bingo:v1", saved.replace('"cardsDealt":1,', ""));
+    await joinGame({ code, name: "Bo" });
+    expect(getSnapshot().players.map((p) => p.cardNumber)).toEqual([1, 2]);
   });
 
   it("rejects an unknown game", async () => {

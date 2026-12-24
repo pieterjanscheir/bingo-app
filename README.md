@@ -47,6 +47,7 @@ The hooks in `src/data/index.ts` already behave like Convex's: `undefined` is lo
        code: v.string(),
        title: v.string(),
        prompts: v.array(v.string()),
+       cardsDealt: v.number(),
      }).index("by_code", ["code"]),
      players: defineTable({
        gameId: v.id("games"),
@@ -67,4 +68,4 @@ The hooks in `src/data/index.ts` already behave like Convex's: `undefined` is lo
 7. Decide what `useRecentGames` lists: for example, keep the codes this browser opened in `localStorage`.
 8. Delete `local-store.ts` and its test.
 
-There is no login: anyone with the code can join, and entering an existing name opens that player's card. If that is too open for you, have `joinGame` return a secret token and require it in `toggleCell`.
+There is no login: anyone with the code can join, and entering an existing name opens that player's card. If that is too open for you, have `joinGame` return a secret token and require it in `toggleCell` and `removePlayer`.
