@@ -1,0 +1,33 @@
+/** Starter list for the create form. Players are expected to make it their own. */
+export const SAMPLE_TITLE = "Kerstbingo";
+
+export const SAMPLE_PROMPTS: readonly string[] = [
+  "Iemand draagt een foute kersttrui",
+  "De hond bedelt aan tafel",
+  "Er wordt over politiek gepraat",
+  "Iemand valt in slaap in de zetel",
+  "Iemand neemt een derde portie",
+  "Last Christmas speelt",
+  "Iemand morst wijn",
+  "Papa maakt een flauwe mop",
+  "Mama vraagt of iedereen genoeg heeft",
+  "Iemand begint over AI",
+  "Er brandt iets aan in de oven",
+  "Groepsfoto mislukt",
+  "Iemand zoekt een batterij",
+  "Cadeau met de prijs er nog op",
+  "Iemand krijgt sokken",
+  "Wanneer komen er kinderen?",
+  "Iemand komt te laat",
+  "Verhaal dat iedereen al kent",
+  "Discussie over spelregels",
+  "Iemand vraagt het wifi-wachtwoord",
+  "Kerstbal sneuvelt",
+  "Iemand verdwijnt bij de afwas",
+  "Goede voornemens komen ter sprake",
+  "Iemand heeft het te warm",
+  "Er wordt gebeld met familie",
+  "Dessert is te veel, maar gaat toch op",
+  "Inpakpapier wordt bewaard",
+  "Iemand zingt vals mee",
+];
