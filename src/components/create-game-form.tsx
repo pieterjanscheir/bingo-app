@@ -24,7 +24,7 @@ export function CreateGameForm() {
       className="grid gap-4"
       onSubmit={(event) => {
         event.preventDefault();
-        void submit(async () => {
+        submit(async () => {
           const { code } = await createGame({
             title,
             prompts: parsePrompts(text),

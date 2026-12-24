@@ -7,6 +7,7 @@ import {
   validatePrompts,
   validateTitle,
 } from "@/lib/bingo/input";
+import { readStorage, writeStorage } from "./storage";
 import type { Game, Player } from "./types";
 
 /**
@@ -37,7 +38,7 @@ function parse(raw: string | null): State {
 
 /** Same reference until the data changes, as useSyncExternalStore requires. */
 export function getSnapshot(): State {
-  const raw = localStorage.getItem(STORAGE_KEY);
+  const raw = readStorage(STORAGE_KEY);
   if (raw !== cache.raw) cache = { raw, state: parse(raw) };
   return cache.state;
 }
@@ -53,10 +54,10 @@ export function subscribe(listener: () => void): () => void {
 }
 
 function commit(state: State) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    throw new GameError("Opslaan lukt niet: de opslag van je browser is vol.");
+  if (!writeStorage(STORAGE_KEY, JSON.stringify(state))) {
+    throw new GameError(
+      "Opslaan lukt niet. Je browser blokkeert opslag of heeft geen plaats meer.",
+    );
   }
   listeners.forEach((listener) => listener());
 }

@@ -7,6 +7,7 @@ async function createGame(page: Page) {
   await page.goto("/");
   await page.getByRole("button", { name: "Maak het spel" }).click();
   await expect(page).toHaveURL(/\/spel\/[A-Z0-9]{5}$/);
+  await expect(page.getByRole("textbox", { name: "Naam" })).toBeVisible();
 }
 
 async function join(page: Page, name: string) {

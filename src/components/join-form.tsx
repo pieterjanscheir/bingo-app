@@ -24,7 +24,7 @@ export function JoinForm({
       className="grid gap-4"
       onSubmit={(event) => {
         event.preventDefault();
-        void submit(async () => {
+        submit(async () => {
           const { playerId } = await joinGame({ code: game.code, name });
           onJoined(playerId);
         });

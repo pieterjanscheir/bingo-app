@@ -68,7 +68,7 @@ export function BingoCard({
                 aria-pressed={isMarked}
                 className={`${CELL} ${color} cursor-pointer touch-manipulation select-none hover:bg-glow focus-visible:z-10`}
                 onClick={() =>
-                  void submit(() => toggleCell({ playerId: player.id, cell }))
+                  submit(() => toggleCell({ playerId: player.id, cell }))
                 }
               >
                 <span className="w-full hyphens-auto wrap-break-word [hyphenate-limit-chars:10_4_4]">

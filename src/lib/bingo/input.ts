@@ -69,6 +69,15 @@ export function normalizeCode(input: string): string {
   return input.toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
 
+/** Reads a code from a URL segment, which Next.js passes percent-encoded. */
+export function codeFromParam(param: string): string {
+  try {
+    return normalizeCode(decodeURIComponent(param));
+  } catch {
+    return normalizeCode(param);
+  }
+}
+
 export function createCode(random: () => number = Math.random): string {
   return Array.from(
     { length: CODE_LENGTH },

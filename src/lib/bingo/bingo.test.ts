@@ -9,6 +9,7 @@ import {
   toggleMark,
 } from "./card";
 import {
+  codeFromParam,
   createCode,
   GameError,
   normalizeCode,
@@ -92,6 +93,11 @@ describe("input", () => {
 
   it("ships a valid sample list", () => {
     expect(validatePrompts(SAMPLE_PROMPTS)).toEqual(SAMPLE_PROMPTS);
+  });
+
+  it("reads codes from encoded and malformed URL segments", () => {
+    expect(codeFromParam("k7p%202q%20")).toBe("K7P2Q");
+    expect(codeFromParam("K7P2Q%")).toBe("K7P2Q");
   });
 
   it("creates codes that survive normalisation", () => {

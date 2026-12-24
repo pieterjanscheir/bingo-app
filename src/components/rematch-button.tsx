@@ -18,7 +18,7 @@ export function RematchButton({ game }: { game: Game }) {
         className="btn-secondary"
         disabled={pending}
         onClick={() =>
-          void submit(async () => {
+          submit(async () => {
             const { code } = await createGame({
               title: game.title,
               prompts: game.prompts,

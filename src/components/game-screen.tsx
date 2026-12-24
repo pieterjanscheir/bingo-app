@@ -4,7 +4,7 @@ import Link from "next/link";
 import { use } from "react";
 import { type Game, IS_SHARED, useGame, usePlayers } from "@/data";
 import { useSession } from "@/data/session";
-import { normalizeCode } from "@/lib/bingo/input";
+import { codeFromParam } from "@/lib/bingo/input";
 import { BingoCard } from "./bingo-card";
 import { JoinForm } from "./join-form";
 import { Paper } from "./paper";
@@ -39,7 +39,7 @@ function GameNotFound({ code }: { code: string }) {
 }
 
 export function GameScreen({ params }: { params: Promise<{ code: string }> }) {
-  const code = normalizeCode(use(params).code);
+  const code = codeFromParam(use(params).code);
   const game = useGame(code);
   if (game === undefined) return <GameLoading />;
   if (game === null) return <GameNotFound code={code} />;
